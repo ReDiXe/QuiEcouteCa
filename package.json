@@ -1,0 +1,13 @@
+{
+  "name": "blind-test-social",
+  "version": "1.0.0",
+  "description": "Blind test social multijoueur en pair-à-pair (PeerJS), 100 % statique, pour GitHub Pages.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev:serve": "npx --yes http-server . -p 8080 -c-1",
+    "dev:peer": "npx --yes peer --port 9000 --path /"
+  }
+}
