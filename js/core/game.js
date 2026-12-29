@@ -565,6 +565,9 @@ export class Game extends Emitter {
     if (s.phase === PHASE.ROUND && r) {
       const reveal = r.phase === RPHASE.REVEAL;
       const iAmOwner = !!pid && pid === r.ownerId;
+      // Qui a voté / doit voter trahit le proposeur (il manque à la liste) : rien avant la révélation,
+      // sauf sur un seul appareil, où l'UI en a besoin pour faire passer le téléphone.
+      const showVoters = reveal || s.mode === MODE.SHARED;
       v.round = {
         index: r.index,
         total: s.queue.length,
@@ -576,10 +579,10 @@ export class Game extends Emitter {
         revealUntil: r.revealUntil,
         start: r.start,
         dur: r.dur,
-        voted: Object.keys(r.votes),
+        voted: showVoters ? Object.keys(r.votes) : [],
         myVote: pid ? r.votes[pid] ?? null : null,
         replaysLeft: Math.max(0, s.settings.replayLimit - r.replays),
-        expected: this.eligibleVoters().map((p) => p.id),
+        expected: showVoters ? this.eligibleVoters().map((p) => p.id) : [],
         reveal: reveal ? { ...r.result, votes: { ...r.votes }, voteTimes: { ...r.voteTimes }, ownerId: r.ownerId } : null,
       };
     }

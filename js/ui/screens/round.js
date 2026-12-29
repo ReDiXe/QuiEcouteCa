@@ -62,20 +62,18 @@ export function createRound(app) {
     const r = v.round;
     const status = h('p', { class: 'status-line' });
     status.dataset.role = 'status';
-    const votedRow = h('div', { class: 'voted-row' });
-    votedRow.dataset.role = 'voted';
     const head = [equalizer(), h('h2', { class: 'ask' }, 'Qui a proposé ce morceau ?'), status];
     const area = h('div', { class: 'vote-area' });
     area.dataset.role = 'area';
 
     if (shared) {
-      replaceChildren(body, head, area, votedRow, h('div', { class: 'row center' }, replayButton(v)));
+      replaceChildren(body, head, area, h('div', { class: 'row center' }, replayButton(v)));
     } else if (isScreen) {
-      replaceChildren(body, head, h('p', { class: 'muted center' }, 'Votez depuis votre téléphone 📱'), area, votedRow, h('div', { class: 'row center' }, replayButton(v)));
+      replaceChildren(body, head, h('p', { class: 'muted center' }, 'Votez depuis votre téléphone 📱'), h('div', { class: 'row center' }, replayButton(v)));
     } else if (!me || me.spectator) {
-      replaceChildren(body, head, h('p', { class: 'notice' }, '👀 Tu regardes cette partie en spectateur.'), votedRow);
+      replaceChildren(body, head, h('p', { class: 'notice' }, '👀 Tu regardes cette partie en spectateur.'));
     } else if (r.iAmOwner) {
-      replaceChildren(body, head, h('div', { class: 'card owner-card center' }, h('div', { class: 'big-emoji' }, '😎'), h('h3', {}, 'C\'est TA musique !'), h('p', { class: 'muted' }, 'Garde ton poker face. Tu ne votes pas sur ce tour.')), votedRow, h('div', { class: 'row center' }, replayButton(v)));
+      replaceChildren(body, head, h('div', { class: 'card owner-card center' }, h('div', { class: 'big-emoji' }, '😎'), h('h3', {}, 'C\'est TA musique !'), h('p', { class: 'muted' }, 'Garde ton poker face. Tu ne votes pas sur ce tour.')), h('div', { class: 'row center' }, replayButton(v)));
     } else {
       const grid = h('div', { class: 'vote-grid' });
       for (const p of v.players.filter((p) => !p.spectator && !p.left && p.id !== me.id)) {
@@ -84,7 +82,7 @@ export function createRound(app) {
         grid.append(b);
       }
       area.append(grid);
-      replaceChildren(body, head, area, votedRow, h('div', { class: 'row center' }, replayButton(v)));
+      replaceChildren(body, head, area, h('div', { class: 'row center' }, replayButton(v)));
     }
   }
 
@@ -115,20 +113,12 @@ export function createRound(app) {
     replaceChildren(area, h('p', { class: 'center' }, avatar(voter), ` ${voter.name}, c'est à toi :`), grid);
   }
 
+  /** Ne jamais afficher qui a voté ou qui doit voter : l'absent de la liste serait le proposeur. */
   function patchVoting(v) {
     const r = v.round;
     // sélection du vote
     for (const [id, b] of voteButtons) {
       b.classList.toggle('sel', r.myVote === id);
-    }
-    // qui a déjà voté (sans révéler pour qui)
-    const votedRow = body.querySelector('[data-role=voted]');
-    if (votedRow) {
-      const expected = r.expected.map((id) => byId(v, id)).filter(Boolean);
-      replaceChildren(
-        votedRow,
-        expected.map((p) => h('span', { class: `voted-chip ${r.voted.includes(p.id) ? 'done' : ''}`, style: { '--c': p.color }, title: p.name }, avatar(p), r.voted.includes(p.id) ? h('b', {}, '✓') : h('b', { class: 'wait' }, '…'))),
-      );
     }
     const rb = body.querySelector('[data-role=replay]');
     if (rb) {
@@ -136,11 +126,6 @@ export function createRound(app) {
       rb.textContent = r.replaysLeft > 0 ? `🔁 Rejouer l'extrait (${r.replaysLeft})` : '🔁 Plus de relecture';
     }
     if (shared) patchShared(v);
-    // écran partagé (mode local) : grille d'état des joueurs
-    const area = body.querySelector('[data-role=area]');
-    if (isScreen && area) {
-      replaceChildren(area, h('div', { class: 'screen-grid' }, r.expected.map((id) => byId(v, id)).filter(Boolean).map((p) => h('div', { class: `screen-player ${r.voted.includes(p.id) ? 'done' : ''}`, style: { '--c': p.color } }, avatar(p, 'xl'), h('b', {}, p.name), h('small', {}, r.voted.includes(p.id) ? 'a voté ✓' : 'réfléchit…')))));
-    }
   }
 
   function buildReveal(v) {

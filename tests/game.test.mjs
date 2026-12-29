@@ -314,3 +314,23 @@ test('fuite : la vue d\'un joueur ne contient jamais les morceaux des autres', (
   for (const t of g.s.tracks[owner]) assert.equal(json.includes(t.key), false);
   assert.equal(JSON.stringify(g.viewFor(null)).includes('yt:'), false);
 });
+
+test('secret : pendant le vote, aucune vue ne permet de déduire le proposeur', () => {
+  for (const mode of [MODE.REMOTE, MODE.LOCAL]) {
+    const g = setup({ mode });
+    g.startGame();
+    openVoting(g);
+    const owner = g.round.ownerId;
+    const [v1, v2] = ['A', 'B', 'C'].filter((p) => p !== owner);
+    assert.ok(g.vote(v1, v2).ok);
+    for (const pid of [v1, v2, null]) {
+      const r = g.viewFor(pid).round;
+      assert.equal(r.ownerId, null);
+      assert.equal(r.iAmOwner, false);
+      assert.deepEqual([r.voted, r.expected], [[], []]);
+    }
+    assert.equal(g.viewFor(v1).round.myVote, v2); // chacun voit toujours son propre vote
+    g.reveal();
+    assert.deepEqual(g.viewFor(v2).round.voted, [v1]);
+  }
+});

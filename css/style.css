@@ -162,17 +162,8 @@ small, .small { font-size: .82rem; }
 .vote-btn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vote-btn:active { transform: scale(.96); }
 .vote-btn.sel { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent), 0 0 22px color-mix(in srgb, var(--c) 50%, transparent); background: linear-gradient(180deg, #3a2d78, #2c2260); }
-.voted-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-.voted-chip { position: relative; opacity: .5; transition: opacity .2s, transform .2s; }
-.voted-chip.done { opacity: 1; transform: scale(1.05); }
-.voted-chip .avatar { width: 34px; height: 34px; font-size: 1.1rem; }
-.voted-chip b { position: absolute; right: -4px; bottom: -4px; background: var(--good); color: #062; width: 16px; height: 16px; border-radius: 50%; font-size: .65rem; display: grid; place-items: center; }
-.voted-chip b.wait { background: #ffffff33; color: #fff; }
 .owner-card { padding: 22px 14px; }
 .big-emoji { font-size: 3.4rem; }
-.screen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
-.screen-player { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 16px; background: #ffffff0d; border: 2px solid transparent; transition: .2s; }
-.screen-player.done { border-color: var(--good); background: #1dd1a11f; }
 .curtain { padding: 24px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .loading { padding: 40px 0; }
 .spinner { width: 46px; height: 46px; border-radius: 50%; border: 5px solid #ffffff22; border-top-color: var(--accent); margin: 0 auto 12px; animation: spin 0.9s linear infinite; }
