@@ -66,6 +66,8 @@ small, .small { font-size: .82rem; }
 .code-input { text-align: center; font-size: 1.5rem; font-weight: 800; letter-spacing: .35em; text-transform: uppercase; max-width: 150px; padding-left: .35em; }
 .join-row { display: flex; gap: 8px; align-items: stretch; }
 .join-row .btn { flex-shrink: 0; }
+.join-row .btn.block { flex: 1; width: auto; }
+.join-row .code-input { flex: 0 1 150px; min-width: 0; padding-right: 0; }
 .field { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; }
 .field .select { width: 48%; }
 .form-error { color: #ffd0d0; background: #ff6b6b22; border: 1px solid #ff6b6b66; padding: 10px 12px; border-radius: 12px; margin: 6px 0; }
@@ -88,8 +90,8 @@ small, .small { font-size: .82rem; }
 .avatar { --c: #888; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c); font-size: 1.3rem; flex-shrink: 0; box-shadow: inset 0 -3px 0 #0003, 0 2px 6px #0004; }
 .avatar.lg { width: 56px; height: 56px; font-size: 1.9rem; }
 .avatar.xl { width: 68px; height: 68px; font-size: 2.3rem; }
-.emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 10px 0; }
-.emoji { font-size: 1.4rem; background: #130e2a; border: 1.5px solid transparent; border-radius: 12px; min-height: 42px; cursor: pointer; }
+.emoji-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+.emoji { font-size: 1.4rem; padding: 0; background: #130e2a; border: 1.5px solid transparent; border-radius: 12px; min-height: 42px; cursor: pointer; }
 .emoji.sel { border-color: var(--accent); background: #2a1c4d; }
 .color-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
