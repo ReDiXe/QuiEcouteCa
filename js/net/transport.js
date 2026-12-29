@@ -96,7 +96,6 @@ export class ClientTransport extends Emitter {
   peer = null;
   conn = null;
   #closed = false;
-  #lastConnected = 0;
   #loop = null;
 
   constructor(code) {
@@ -114,7 +113,6 @@ export class ClientTransport extends Emitter {
   async connect() {
     this.#setStatus('connecting');
     await this.#attempt(14000);
-    this.#lastConnected = Date.now();
     this.#setStatus('connected');
   }
 
@@ -185,16 +183,16 @@ export class ClientTransport extends Emitter {
     }
     this.conn = null;
     this.#setStatus('reconnecting');
+    const droppedAt = Date.now(); // le délai d'abandon court depuis la coupure, pas depuis la connexion
     this.#loop = (async () => {
       const delays = [500, 1000, 2000, 3000, 4000, 5000];
       for (let i = 0; !this.#closed; i++) {
-        if (Date.now() - this.#lastConnected > CONFIG.TIMING.hostLostAfterMs) {
+        if (Date.now() - droppedAt > CONFIG.TIMING.hostLostAfterMs) {
           this.#setStatus('lost');
           break;
         }
         try {
           await this.#attempt(8000);
-          this.#lastConnected = Date.now();
           this.#setStatus('connected');
           break;
         } catch {
@@ -207,7 +205,6 @@ export class ClientTransport extends Emitter {
 
   /** Bouton « Réessayer » après un statut 'lost'. */
   retry() {
-    this.#lastConnected = Date.now();
     this.reconnect();
   }
 

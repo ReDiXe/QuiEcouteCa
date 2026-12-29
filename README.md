@@ -105,7 +105,7 @@ L'hôte est **autoritaire** : il valide tout (`validateClientMessage`), et chaqu
 ## Réglages techniques (`js/config.js`)
 
 - **Serveur de signalisation** : par défaut le broker public gratuit de PeerJS (`0.peerjs.com`). Pour un PeerServer auto-hébergé, passe `?peerhost=mon.serveur&peerport=443&peerpath=/` dans l'URL, ou fixe les valeurs dans `PEER_OPTIONS`.
-- **TURN** : pour les réseaux qui bloquent le pair-à-pair, ajoute un serveur TURN dans `iceServers` (voir le commentaire dans `config.js`).
+- **TURN** : les relais publics de PeerJS sont configurés mais hors service au 29/12/2026 ; pour les réseaux qui bloquent le pair-à-pair, ajoute ton propre serveur TURN dans `iceServers` (voir le commentaire dans `config.js`).
 - **Mode dev** : `?mock=1` remplace YouTube/SoundCloud par une source muette et sans réseau.
 
 ## Développement et tests
@@ -134,7 +134,7 @@ Les scénarios e2e utilisent `?mock=1` : ils valident toute la mécanique (P2P, 
 
 ## ⚠️ Limites connues
 
-- **NAT / WebRTC** : sans serveur TURN, la connexion pair-à-pair échoue derrière certains NAT symétriques, réseaux d'entreprise ou 4G stricts. L'erreur affichée le suggère. Solution : TURN (gratuit chez certains fournisseurs) dans `config.js`.
+- **NAT / WebRTC** : sans serveur TURN fonctionnel, la connexion pair-à-pair échoue derrière certains NAT symétriques, réseaux d'entreprise ou 4G stricts. Les relais publics de PeerJS étant hors service (29/12/2026), il faut ajouter son propre TURN dans `config.js`.
 - **Broker PeerJS public** : service gratuit sans garantie de disponibilité (si indisponible, créer/rejoindre est impossible ; les parties en cours continuent). Les codes à 4 lettres sont uniques *au sein de l'espace de noms* `btsoc1-` ; en cas de collision, un autre code est tiré. Auto-hébergement possible (PeerServer).
 - **L'hôte est un point unique de défaillance** : s'il ferme définitivement son navigateur, la partie s'arrête (reprise possible s'il revient sur le même appareil, pas de migration d'hôte).
 - **Intégrations YouTube/SoundCloud** : certaines vidéos refusent l'intégration (clips de labels, restrictions d'âge ou de région) ; les titres SoundCloud « Go+ » peuvent n'offrir qu'un extrait de 30 s. Les restrictions sont détectées à l'ajout par oEmbed + une sonde de chargement, mais certaines (géoblocage propre à un autre joueur) ne se révèlent qu'à la lecture : ce joueur reçoit alors un message et peut quand même voter.

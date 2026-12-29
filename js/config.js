@@ -13,7 +13,14 @@ function peerOptions() {
         { urls: 'stun:stun.l.google.com:19302' },
         { urls: 'stun:stun1.l.google.com:19302' },
         { urls: 'stun:global.stun.twilio.com:3478' },
-        // ➜ Pour passer les NAT symétriques / réseaux d'entreprise, ajoutez un serveur TURN :
+        // Relais TURN par défaut de PeerJS. ⚠️ Hors service au 29/12/2026 (plus d'adresse DNS) :
+        // ils ne servent que s'ils sont remis en ligne.
+        {
+          urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'],
+          username: 'peerjs',
+          credential: 'peerjsp',
+        },
+        // ➜ Pour passer les NAT symétriques / réseaux d'entreprise, ajoutez votre serveur TURN :
         // { urls: 'turn:mon-turn.example.org:3478', username: '...', credential: '...' },
       ],
     },
